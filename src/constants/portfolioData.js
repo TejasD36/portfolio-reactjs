@@ -19,6 +19,7 @@ import pwhImg from "../assets/img/project-pwh.png";
 import pwhVendorImg from "../assets/img/project-pwh-vendor.png";
 import pwhDeliveryImg from "../assets/img/project-pwh-delivery.png";
 import hgSmartConnectImg from "../assets/img/project-hg-smart-connect.png";
+import famxpenseImg from "../assets/img/project-famxpense.png";
 // import shivTravelImg from "../assets/img/project-shiv-travel.png";
 // import redRikshaImg from "../assets/img/project-red-riksha.png";
 
@@ -224,7 +225,14 @@ export const portfolioData = {
           "https://play.google.com/store/apps/details?id=com.dailyroutine.app",
         appStore: "https://apps.apple.com/in/app/diabrevive-ai/id6758514032",
       },
-
+      {
+        title: "FamXpense",
+        description:
+          "Cross-platform expense tracking application for families and friends to manage personal and shared expenses, track debts, settle payments, and stay in sync across devices with offline-first support.",
+        imgUrl: famxpenseImg,
+        tech: ["Flutter", "Firebase", "Hive CE", "BLoC", "Clean Architecture"],
+        webUrl: "https://famxpense-web.vercel.app/",
+      },
       {
         title: "SMATON User App",
         description:
