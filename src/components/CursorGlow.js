@@ -30,6 +30,17 @@ export const CursorGlow = () => {
       }
     };
 
+    const onPointerOver = (event) => {
+      const interactive = event.target.closest("a, button");
+      document.body.classList.toggle("cursor-hovering", Boolean(interactive));
+    };
+
+    const onPointerOut = (event) => {
+      if (!event.relatedTarget || !event.relatedTarget.closest?.("a, button")) {
+        document.body.classList.remove("cursor-hovering");
+      }
+    };
+
     let animationFrame;
     const animateRing = () => {
       const current = ringPositionRef.current;
@@ -45,11 +56,16 @@ export const CursorGlow = () => {
     };
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerover", onPointerOver, { passive: true });
+    window.addEventListener("pointerout", onPointerOut, { passive: true });
     animationFrame = window.requestAnimationFrame(animateRing);
 
     return () => {
       document.body.classList.remove("has-custom-cursor");
       window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerover", onPointerOver);
+      window.removeEventListener("pointerout", onPointerOut);
+      document.body.classList.remove("cursor-hovering");
       window.cancelAnimationFrame(animationFrame);
     };
   }, []);
